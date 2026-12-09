@@ -62,18 +62,117 @@ const initialClients = [
       { name: "Mangueira superior do radiador", quantity: 2 },
     ],
   },
+  {
+    id: "cli-5640",
+    name: "ASSOCIAÇÃO GESTÃO VEICULAR UNIVERSO",
+    clientCode: "3740601",
+    sellerCode: "V-033",
+    city: "BELO HORIZONTE",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 2 }],
+  },
+  {
+    id: "cli-5682",
+    name: "AUTO VALEY CLASS E SERVICES LTDA ME",
+    clientCode: "343660",
+    sellerCode: "V-027",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 1 }],
+  },
+  {
+    id: "cli-5693",
+    name: "Ana Claudia Silva Alencar",
+    clientCode: "7717988",
+    sellerCode: "V-012",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 1 }],
+  },
+  {
+    id: "cli-5733",
+    name: "Antonio I. Klac",
+    clientCode: "5843052",
+    sellerCode: "V-019",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 2 }],
+  },
+  {
+    id: "cli-6089",
+    name: "CLELSON DAMASCENO",
+    clientCode: "4372134",
+    sellerCode: "V-016",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 2 }],
+  },
+  {
+    id: "cli-6182",
+    name: "CORPO DE BOMBEIROS MILITAR DA BAHIA",
+    clientCode: "3268485",
+    sellerCode: "V-022",
+    city: "SALVADOR",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 4 }],
+  },
+  {
+    id: "cli-6206",
+    name: "EDELSON CONSTANTINO SILVA",
+    clientCode: "3415860",
+    sellerCode: "V-014",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 2 }],
+  },
+  {
+    id: "cli-6483",
+    name: "Felícia da Silva Santos",
+    clientCode: "7744747",
+    sellerCode: "V-031",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 2 }],
+  },
+  {
+    id: "cli-6556",
+    name: "Francisco Expedito Dos Santos",
+    clientCode: "5582626",
+    sellerCode: "V-026",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 3 }],
+  },
+  {
+    id: "cli-6500",
+    name: "Francisco Expedito Dos Santos",
+    clientCode: "5582626",
+    sellerCode: "V-026",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 2 }],
+  },
+  {
+    id: "cli-6158",
+    name: "Jairo E. A. Silva",
+    clientCode: "4299066",
+    sellerCode: "V-020",
+    city: "PETROLINA",
+    purchaseDate: "03/12/2026",
+    items: [{ name: "Produto selecionado", quantity: 1 }],
+  },
 ];
 
 const lessonActions = {
   retirada: [
     "Abra Vendas e escolha Coleta de Vendas.",
     "Escolha Retirada do Cliente.",
-    "Clique em pelo menos cinco vendas diferentes e pressione F5 para consultar cada pedido.",
+    "Clique em cinco vendas diferentes e pressione F5 para consultar cada pedido.",
   ],
   varejo: [
-    "Abra Vendas > Coleta de Vendas e escolha varejo.",
-    "Selecione uma venda e libere para o vendedor.",
-    "Pressione Consultar e confirme a listagem destacada em laranja.",
+    "Abra Vendas e escolha Coleta de Vendas.",
+    "Selecione uma venda e pressione Liberar p/ vendedor.",
+    "Pressione Consultar e identifique a listagem em destaque.",
   ],
 };
 
@@ -87,185 +186,34 @@ const collectionTypes = [
   "rota fixa",
 ];
 
-const makeClient = (
-  id,
-  name,
-  clientCode,
-  sellerCode,
-  city,
-  purchaseDate,
-  products,
-) => ({
-  id,
-  name,
-  clientCode,
-  sellerCode,
-  city,
-  purchaseDate,
-  items: products.map(([productName, quantity]) => ({
-    name: productName,
-    quantity,
-  })),
-});
-
 const clientsByCollectionType = {
   "Retirada do Cliente": initialClients,
   "retirada pelo cliente": [
-    makeClient(
-      "rpc-501",
-      "Auto Peças Avenida",
-      "501",
-      "V-019",
-      "Jundiaí",
-      "03/12/2026",
-      [
-        ["Para-choque dianteiro Fiat Uno Way", 1],
-        ["Grade radiador Fiat Uno preta", 1],
-      ],
-    ),
-    makeClient(
-      "rpc-502",
-      "Peças do Parque Ltda.",
-      "502",
-      "V-011",
-      "Limeira",
-      "04/12/2026",
-      [
-        ["Retrovisor VW Saveiro 2018", 2],
-        ["Lanterna dianteira Renault Logan", 1],
-      ],
-    ),
+    {
+      id: "rpc-501",
+      name: "Auto Peças Avenida",
+      clientCode: "501",
+      sellerCode: "V-019",
+      city: "Jundiaí",
+      purchaseDate: "03/12/2026",
+      items: [{ name: "Para-choque dianteiro Fiat Uno Way", quantity: 1 }],
+    },
   ],
   varejo: [
-    makeClient(
-      "var-601",
-      "Auto Center Central",
-      "601",
-      "V-005",
-      "Americana",
-      "01/12/2026",
-      [
-        ["Palheta limpador universal 22 polegadas", 2],
-        ["Lâmpada H7 automotiva", 4],
-      ],
-    ),
-    makeClient(
-      "var-602",
-      "Oficina Avenida Brasil",
-      "602",
-      "V-028",
-      "Piracicaba",
-      "05/12/2026",
-      [
-        ["Filtro de ar Chevrolet Onix", 1],
-        ["Pastilha de freio dianteira", 1],
-      ],
-    ),
+    {
+      id: "var-601",
+      name: "Auto Center Central",
+      clientCode: "601",
+      sellerCode: "V-005",
+      city: "Americana",
+      purchaseDate: "01/12/2026",
+      items: [{ name: "Palheta limpador universal", quantity: 2 }],
+    },
   ],
-  "serviço express": [
-    makeClient(
-      "sex-701",
-      "Rápido Car Serviços",
-      "701",
-      "V-017",
-      "Valinhos",
-      "02/12/2026",
-      [
-        ["Bateria automotiva 60 Ah", 1],
-        ["Cabo de bateria positivo", 1],
-      ],
-    ),
-    makeClient(
-      "sex-702",
-      "Mecânica do Lago",
-      "702",
-      "V-023",
-      "Indaiatuba",
-      "06/12/2026",
-      [
-        ["Correia dentada Fiat Palio", 1],
-        ["Tensor da correia dentada", 1],
-      ],
-    ),
-  ],
-  "serviço movel": [
-    makeClient(
-      "smv-801",
-      "Socorro Auto Pista",
-      "801",
-      "V-004",
-      "Atibaia",
-      "30/11/2026",
-      [
-        ["Macaco hidráulico automotivo", 1],
-        ["Chave de roda cruzeta", 1],
-      ],
-    ),
-    makeClient(
-      "smv-802",
-      "Auto Socorro Vale",
-      "802",
-      "V-031",
-      "Bragança Paulista",
-      "05/12/2026",
-      [
-        ["Kit reparo para pneu sem câmara", 1],
-        ["Compressor portátil 12 V", 1],
-      ],
-    ),
-  ],
-  transportadora: [
-    makeClient(
-      "trp-901",
-      "Distribuidora Via Norte",
-      "901",
-      "V-012",
-      "Araraquara",
-      "28/11/2026",
-      [
-        ["Farol auxiliar Chevrolet S10", 2],
-        ["Parabarro dianteiro direito", 1],
-      ],
-    ),
-    makeClient(
-      "trp-902",
-      "Peças Rodoviárias Paulista",
-      "902",
-      "V-026",
-      "Bauru",
-      "04/12/2026",
-      [
-        ["Retrovisor externo Iveco Daily", 1],
-        ["Lanterna traseira de caminhão", 2],
-      ],
-    ),
-  ],
-  "rota fixa": [
-    makeClient(
-      "rtf-101",
-      "Auto Peças Estação",
-      "101",
-      "V-009",
-      "Mogi Mirim",
-      "27/11/2026",
-      [
-        ["Amortecedor traseiro Honda Fit", 2],
-        ["Coxim superior do amortecedor", 2],
-      ],
-    ),
-    makeClient(
-      "rtf-102",
-      "Comercial das Peças",
-      "102",
-      "V-015",
-      "Itu",
-      "03/12/2026",
-      [
-        ["Bomba d'água Ford Ka", 1],
-        ["Válvula termostática Ford Ka", 1],
-      ],
-    ),
-  ],
+  "serviço express": [],
+  "serviço movel": [],
+  transportadora: [],
+  "rota fixa": [],
 };
 
 function App() {
@@ -307,27 +255,20 @@ function App() {
     function handleKeyDown(event) {
       if (event.key === "F5") {
         event.preventDefault();
-        event.stopPropagation();
-
-        if (collectionOpened && collectionType === "Retirada do Cliente") {
-          if (f5ClientId) {
-            setSelectedClientId(f5ClientId);
-            setProductsOpen(true);
-            setViewedClientIds((currentIds) =>
-              currentIds.includes(f5ClientId)
-                ? currentIds
-                : [...currentIds, f5ClientId],
-            );
-          }
+        if (
+          collectionOpened &&
+          collectionType === "Retirada do Cliente" &&
+          f5ClientId
+        ) {
+          setSelectedClientId(f5ClientId);
+          setProductsOpen(true);
+          setViewedClientIds((current) =>
+            current.includes(f5ClientId) ? current : [...current, f5ClientId],
+          );
         }
-        return;
       }
-
-      if (event.key === "Escape") {
-        setProductsOpen(false);
-      }
+      if (event.key === "Escape") setProductsOpen(false);
     }
-
     window.addEventListener("keydown", handleKeyDown, true);
     return () => window.removeEventListener("keydown", handleKeyDown, true);
   }, [collectionOpened, collectionType, f5ClientId]);
@@ -341,42 +282,37 @@ function App() {
     setSelectedClientId(clientId);
     setF5ClientId(clientId);
     setOrangeSelectedClientId(null);
-    setClickedClientIds((currentIds) =>
-      currentIds.includes(clientId) ? currentIds : [...currentIds, clientId],
+    setClickedClientIds((current) =>
+      current.includes(clientId) ? current : [...current, clientId],
     );
   }
 
   function toggleClientCheckbox(clientId) {
     selectClient(clientId);
-    setCheckedClientIds((currentIds) =>
-      currentIds.includes(clientId)
-        ? currentIds.filter((currentId) => currentId !== clientId)
-        : [...currentIds, clientId],
+    setCheckedClientIds((current) =>
+      current.includes(clientId)
+        ? current.filter((id) => id !== clientId)
+        : [...current, clientId],
     );
   }
 
   function releaseSelectedClient() {
-    if (!selectedClient) return;
-    setJustReleasedClientId(selectedClient.id);
-    setOrangeSelectedClientId(null);
+    if (selectedClient) {
+      setJustReleasedClientId(selectedClient.id);
+      setOrangeSelectedClientId(null);
+    }
   }
 
   function consultSelectedClient() {
     if (!selectedClient) return;
-
-    const releasedListing = visibleClients.find(
-      (client) => client.id === justReleasedClientId,
-    );
-
-    if (collectionType === "varejo" && releasedListing) {
-      setSelectedClientId(releasedListing.id);
-      setF5ClientId(releasedListing.id);
-      setOrangeSelectedClientId(releasedListing.id);
+    if (collectionType === "varejo" && justReleasedClientId) {
+      setSelectedClientId(justReleasedClientId);
+      setF5ClientId(justReleasedClientId);
+      setOrangeSelectedClientId(justReleasedClientId);
       setJustReleasedClientId(null);
       setProductsOpen(false);
       return;
     }
-
     setProductsOpen(true);
   }
 
@@ -420,7 +356,6 @@ function App() {
             ? "Libere uma venda para o vendedor e use Consultar para identificar a listagem em destaque."
             : "Acesse Retirada do Cliente, escolha cinco vendas diferentes e consulte cada pedido usando F5."}
         </p>
-
         <section className="requirements" aria-labelledby="requirements-title">
           <h2 id="requirements-title">Para concluir esta lição</h2>
           <ul>
@@ -447,7 +382,6 @@ function App() {
         </section>
         {lessonComplete && !isVarejoLesson && (
           <button
-            aria-label="Abrir próxima lição: Varejo"
             className="lesson-next-button"
             onClick={openNextLesson}
             type="button"
@@ -461,131 +395,223 @@ function App() {
       </aside>
 
       <section className="wms-workspace" aria-label="Sistema WMS emulado">
-        <nav className="wms-navigation" aria-label="Navegação do WMS">
-          <div className="sales-navigation">
-            <button
-              aria-expanded={salesMenuOpen}
-              aria-haspopup="true"
-              className="navigation-button"
-              onClick={() => setSalesMenuOpen((isOpen) => !isOpen)}
-              type="button"
-            >
-              Vendas
-            </button>
-            {salesMenuOpen && (
-              <div className="sales-menu" role="menu">
-                <button onClick={openCollection} role="menuitem" type="button">
-                  Coleta de Vendas
-                </button>
-              </div>
-            )}
-          </div>
-        </nav>
+        <div className="wms-window">
+          <header className="wms-titlebar">
+            <div className="wms-app-icon" aria-hidden="true">
+              ◆
+            </div>
+            <span>
+              Sistema de Gerenciamento de Depósito (WMS) [4.33] - COLETOR LOGADO
+            </span>
+            <div className="window-controls" aria-hidden="true">
+              <button type="button">_</button>
+              <button type="button">□</button>
+              <button type="button">×</button>
+            </div>
+          </header>
 
-        <div className="workspace-content">
-          {collectionOpened ? (
-            <section aria-label="Coleta de Vendas">
-              <header className="collection-header">
-                <select
-                  aria-label="Tipo de coleta"
-                  className="collection-type-select"
-                  onChange={changeCollectionType}
-                  value={collectionType}
-                >
-                  <option disabled value="">
-                    Selecione uma opção
-                  </option>
-                  {collectionTypes.map((type) => (
-                    <option
-                      disabled={type !== activeCollectionType}
-                      key={type}
-                      value={type}
-                    >
-                      {type}
-                    </option>
-                  ))}
-                </select>
-                <div className="collection-actions">
+          <nav className="wms-menu" aria-label="Menu do WMS">
+            <div className="sales-navigation">
+              <button
+                aria-expanded={salesMenuOpen}
+                aria-haspopup="true"
+                className="menu-link"
+                onClick={() => setSalesMenuOpen((open) => !open)}
+                type="button"
+              >
+                Vendas
+              </button>
+              {salesMenuOpen && (
+                <div className="sales-menu" role="menu">
                   <button
-                    className="wms-action-button"
-                    onClick={consultSelectedClient}
+                    onClick={openCollection}
+                    role="menuitem"
                     type="button"
                   >
-                    Consultar
-                    <svg
-                      aria-hidden="true"
-                      className="action-icon eye-icon"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" />
-                      <circle cx="12" cy="12" r="2.5" />
-                    </svg>
-                  </button>
-                  <button
-                    className="wms-action-button collect-button"
-                    disabled
-                    type="button"
-                  >
-                    Coletar Venda
-                    <svg
-                      aria-hidden="true"
-                      className="action-icon person-icon"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle cx="12" cy="6.5" r="3.5" />
-                      <path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2Z" />
-                    </svg>
-                  </button>
-                  <button
-                    className="wms-action-button release-button"
-                    disabled={!isVarejoLesson || !selectedClient}
-                    onClick={releaseSelectedClient}
-                    type="button"
-                  >
-                    Liberar p/ vendedor
+                    Coleta de Vendas
                   </button>
                 </div>
-              </header>
+              )}
+            </div>
+            <span>Cadastro</span>
+            <span>Estoque</span>
+            <span>Transferência</span>
+            <span>Consultas</span>
+            <span>Relatórios</span>
+            <span>Janela</span>
+            <span>PESQUISA DE JANELAS</span>
+            <span>Favoritos</span>
+          </nav>
 
-              {collectionType && (
-                <div className="table-scroll">
-                  <table className="clients-table">
+          <div className="wms-feature-titlebar">
+            <span className="feature-icon" aria-hidden="true">
+              ▣
+            </span>
+            <strong>Coleta de Venda [11.10] - 31WMS014</strong>
+            <div className="feature-window-controls" aria-hidden="true">
+              <button type="button">_</button>
+              <button type="button">□</button>
+              <button type="button">×</button>
+            </div>
+          </div>
+
+          <div
+            className="wms-tabs"
+            aria-label="Opções da janela Coleta de Venda"
+          >
+            <button className="wms-tab active" type="button">
+              <span className="tab-icon">▣</span>
+              Vendas
+            </button>
+            <button className="wms-tab" type="button">
+              <span className="tab-icon">▤</span>
+              Vendas de Onda
+            </button>
+            <button className="wms-tab" type="button">
+              <span className="tab-icon green">◆</span>
+              Definição da Coleta
+            </button>
+          </div>
+
+          <div className="wms-controls">
+            <label className="process-label">
+              Tipo de processo:
+              <select
+                aria-label="Tipo de processo"
+                onChange={changeCollectionType}
+                value={collectionType}
+              >
+                <option disabled value="">
+                  Selecione uma opção
+                </option>
+                {collectionTypes.map((type) => (
+                  <option
+                    disabled={type !== activeCollectionType}
+                    key={type}
+                    value={type}
+                  >
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <div className="process-filter">
+              <label className="period-check">
+                <input type="checkbox" /> Somente com roteiro no período
+                selecionado
+              </label>
+              <span className="view-help">
+                Para visualizar os itens da venda pressione a tecla &lt;F5&gt;
+              </span>
+            </div>
+
+            <div className="date-filter">
+              <input aria-label="Data inicial" defaultValue="07/12/2026" />
+              <span>—</span>
+              <input aria-label="Data final" defaultValue="07/12/2026" />
+            </div>
+
+            <button
+              className="legacy-button consult-button"
+              onClick={consultSelectedClient}
+              type="button"
+            >
+              <span className="consult-icon">◉</span> Consultar
+            </button>
+            <button className="legacy-button collect" disabled type="button">
+              <span className="collect-icon">♟</span> Coletar Venda
+            </button>
+            <button
+              className="legacy-button release"
+              disabled={!isVarejoLesson || !selectedClient}
+              onClick={releaseSelectedClient}
+              type="button"
+            >
+              Liberar p/ vendedor
+            </button>
+            <button
+              className="legacy-button excel-button"
+              type="button"
+              aria-label="Exportar para Excel"
+            >
+              <svg
+                className="excel-icon"
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+              >
+                <rect
+                  x="1"
+                  y="2"
+                  width="18"
+                  height="16"
+                  rx="1"
+                  fill="#217346"
+                />
+                <rect x="3" y="4" width="10" height="12" fill="#fff" />
+                <path
+                  d="M3 7h10M3 10h10M3 13h10M7 4v12M10 4v12"
+                  fill="none"
+                  stroke="#217346"
+                  strokeWidth="0.8"
+                />
+                <rect
+                  x="11"
+                  y="6"
+                  width="7"
+                  height="8"
+                  rx="0.5"
+                  fill="#185C37"
+                />
+                <path
+                  d="m12.5 7.5 4 5m0-5-4 5"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="1.6"
+                />
+              </svg>
+              Excel
+            </button>
+          </div>
+
+          {collectionOpened ? (
+            <div className="wms-grid-shell">
+              {collectionType ? (
+                <div className="table-scroll wms-table-scroll">
+                  <table className="wms-grid">
                     <thead>
                       <tr>
-                        <th scope="col">
+                        <th>
                           <span className="visually-hidden">Selecionar</span>
                         </th>
-                        <th scope="col">Nome do cliente</th>
-                        <th scope="col">Código do cliente</th>
-                        <th scope="col">Código do vendedor</th>
-                        <th scope="col">Cidade</th>
-                        <th scope="col">Data da compra</th>
+                        <th>Coleta</th>
+                        <th>Venda GVA</th>
+                        <th>Qtd. Prod</th>
+                        <th>Serviço Entrega</th>
+                        <th>Previsão Retirada</th>
+                        <th>Código</th>
+                        <th>Cliente</th>
+                        <th>Cidade</th>
+                        <th>UF</th>
+                        <th>Qtd. Prod.</th>
+                        <th>Vend</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {visibleClients.map((client) => {
+                      {visibleClients.map((client, index) => {
                         const isSelected = selectedClientId === client.id;
-                        const isRecentlyReleased =
-                          orangeSelectedClientId === client.id;
-                        const columns = [
-                          ["name", client.name],
-                          ["clientCode", client.clientCode],
-                          ["sellerCode", client.sellerCode],
-                          ["city", client.city],
-                          ["purchaseDate", client.purchaseDate],
-                        ];
-
+                        const isReleased = orangeSelectedClientId === client.id;
+                        const saleCode = String(5676471 + index * 93);
                         return (
                           <tr
                             className={[
                               isSelected && "client-selected",
-                              isRecentlyReleased && "client-released-highlight",
+                              isReleased && "client-released-highlight",
                             ]
                               .filter(Boolean)
                               .join(" ")}
                             key={client.id}
                             onClick={() => selectClient(client.id)}
-                            aria-selected={isSelected}
                           >
                             <td>
                               <input
@@ -596,37 +622,110 @@ function App() {
                                 type="checkbox"
                               />
                             </td>
-                            {columns.map(([field, value]) => {
-                              return (
-                                <td
-                                  key={field}
-                                  onDoubleClick={(event) => {
-                                    event.preventDefault();
-                                    event.stopPropagation();
-                                    selectClient(client.id);
-                                    setF5ClientId(client.id);
-                                    const selection = window.getSelection();
-                                    const range = document.createRange();
-                                    range.selectNodeContents(
-                                      event.currentTarget,
-                                    );
-                                    selection?.removeAllRanges();
-                                    selection?.addRange(range);
-                                  }}
-                                >
-                                  {value}
-                                </td>
-                              );
-                            })}
+                            <td>MG40</td>
+                            <td>{saleCode}</td>
+                            <td>
+                              {String(index).padStart(2, "0")}/12/2026 15:
+                              {String(51 - index).padStart(2, "0")}:49
+                            </td>
+                            <td>NÃO</td>
+                            <td>{index % 4 === 0 ? "03/12/2026" : ""}</td>
+                            <td>{client.clientCode}</td>
+                            <td>{client.name}</td>
+                            <td>{client.city}</td>
+                            <td>
+                              {client.city === "PETROLINA"
+                                ? "PE"
+                                : client.city === "SALVADOR"
+                                  ? "BA"
+                                  : client.city === "BELO HORIZONTE"
+                                    ? "MG"
+                                    : "SP"}
+                            </td>
+                            <td>
+                              {client.items.reduce(
+                                (total, item) => total + item.quantity,
+                                0,
+                              )}
+                            </td>
+                            <td>{client.sellerCode}</td>
                           </tr>
                         );
                       })}
                     </tbody>
                   </table>
                 </div>
+              ) : (
+                <div className="wms-empty-grid">
+                  Selecione um tipo de processo
+                </div>
               )}
-            </section>
-          ) : null}
+            </div>
+          ) : (
+            <div className="wms-empty-grid">Coleta de Vendas não aberta</div>
+          )}
+
+          {collectionOpened && (
+            <footer className="wms-footer">
+              <div className="wms-observation">
+                <strong>Observação</strong>
+                <div>
+                  PLACA: T821G51 / SIMETRO: 2192980 / MEDIAJURA: TICKET LOG /
+                </div>
+                <div>PEDIDO: 21828880</div>
+                <strong className="freight">
+                  Tp Frete: FOB - PAGO PELO DESTINATÁRIO
+                </strong>
+              </div>
+              <div className="wms-bottom-right">
+                <fieldset className="wms-legend">
+                  <legend>Pagamento</legend>
+                  <div>
+                    <strong>FATURA</strong>
+                  </div>
+                  <div>
+                    <strong>Legenda:</strong>
+                  </div>
+                  <div>
+                    <span className="legend-box yellow" /> Venda do atacado{" "}
+                    <span className="legend-box red" /> Entrega Express / Venda
+                    Conforme
+                  </div>
+                  <div>
+                    <span className="legend-box blue" /> Estoque Insuficiente{" "}
+                    <span className="legend-box green" /> Itens Pedido com
+                    Quantidade
+                  </div>
+                  <div>
+                    <span className="legend-box orange" /> Venda Atacado{" "}
+                    <span className="legend-box cyan" /> Lista Alternativa
+                  </div>
+                </fieldset>
+                <table className="totals-table">
+                  <thead>
+                    <tr>
+                      <th>PROCESSO</th>
+                      <th>TOTAL VENDAS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>RETIRADA DO CLIENTE</td>
+                      <td>31</td>
+                    </tr>
+                    <tr>
+                      <td>VAREJO</td>
+                      <td>24</td>
+                    </tr>
+                    <tr>
+                      <td>ROTA FIXA</td>
+                      <td>1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </footer>
+          )}
         </div>
       </section>
 
@@ -640,11 +739,8 @@ function App() {
             role="dialog"
           >
             <header className="products-window-header">
-              <div>
-                <h2 id="products-title">Itens da venda</h2>
-              </div>
+              <h2 id="products-title">Itens da venda</h2>
               <button
-                aria-label="Fechar itens da venda"
                 className="close-button"
                 onClick={() => setProductsOpen(false)}
                 type="button"
@@ -656,8 +752,8 @@ function App() {
             <table className="products-table">
               <thead>
                 <tr>
-                  <th scope="col">Produto</th>
-                  <th scope="col">Quantidade</th>
+                  <th>Produto</th>
+                  <th>Quantidade</th>
                 </tr>
               </thead>
               <tbody>
@@ -681,22 +777,11 @@ function App() {
             className="completion-window"
             role="dialog"
           >
-            <svg
-              aria-hidden="true"
-              className="completion-mark"
-              viewBox="0 0 32 32"
-            >
-              <circle cx="16" cy="16" r="13" />
-              <path d="m9 16 4.5 4.5L23 11" />
-            </svg>
             <h2 id="completion-title">Lição completada!</h2>
             <button
               autoFocus
               className="close-button"
-              onClick={() => {
-                setCompletionNoticeDismissed(true);
-                setProductsOpen(false);
-              }}
+              onClick={() => setCompletionNoticeDismissed(true)}
               type="button"
             >
               Continuar
